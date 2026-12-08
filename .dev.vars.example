@@ -1,0 +1,11 @@
+# Salin ke .dev.vars untuk development lokal (JANGAN commit .dev.vars).
+# Produksi: set lewat `wrangler secret put <KEY>`, bukan file ini.
+
+# Turnstile testing keys resmi Cloudflare (selalu pass). Ganti ke key asli
+# sebelum deploy produksi — lihat TODO.md.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Dipakai scripts/seed-local.mjs untuk membuat akun owner pertama (Fase 4, F5).
+ADMIN_EMAIL=owner@kongkaos.com
+ADMIN_PASSWORD=ganti-password-ini

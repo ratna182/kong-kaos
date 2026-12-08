@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kongkaos",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kongkaos-db",
+      // TODO.md: ganti dengan ID asli dari `wrangler d1 create kongkaos-db` sebelum deploy.
+      "database_id": "local-dev",
+      "migrations_dir": "drizzle/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      // TODO.md: buat bucket asli lewat `wrangler r2 bucket create kongkaos-files` sebelum deploy.
+      "bucket_name": "kongkaos-files"
+    }
+  ]
+}

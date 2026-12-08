@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/*
+ * Token dari design.md §2. Font di-load lewat next/font/google di layout.tsx
+ * (variable --font-anton dkk), lalu dialiaskan di sini supaya dipakai sebagai
+ * utility Tailwind: font-display, font-marker, font-sticker, font-body.
+ */
+@theme inline {
+  --color-ink-black: #0a0a0a;
+  --color-ink-charcoal: #1a1a1a;
+  --color-paper: #f2f1ec;
+  --color-lime: #dfff1a;
+  --color-lime-dark: #c4e000;
+  --color-gray-400: #9a9a9a;
+  --color-gray-700: #3a3a3a;
+  --color-accent-purple: #7b5cff;
+
+  --font-display: var(--font-anton), sans-serif;
+  --font-marker: var(--font-permanent-marker), cursive;
+  --font-sticker: var(--font-oswald), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  /* Skala desktop (design.md §2.2). Varian mobile dipasang per-komponen
+     lewat breakpoint Tailwind (md:/lg:) saat Hero dibangun di Fase 1. */
+  --text-display-xl: 128px;
+  --text-display-lg: 56px;
+  --text-display-md: 22px;
+  --text-body-lg: 18px;
+  --text-body: 15px;
+  --text-label: 13px;
+
+  --shadow-hard: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  --shadow-hard-white: 4px 4px 0 #fff;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-black);
+}
