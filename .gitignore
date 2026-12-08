@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js / OpenNext
+.next/
+out/
+.open-next/
+.wrangler/
+
+# Env & secrets
+.env
+.env*.local
+.dev.vars
+
+# Local tool config (machine-specific, not project source)
+.claude/settings.local.json
+.rtk/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
