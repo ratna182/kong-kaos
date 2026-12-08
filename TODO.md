@@ -68,9 +68,36 @@ Semua nilai ini **bisa diubah tanpa deploy ulang** lewat tabel `setting`
   justru lebih berisiko (kompatibilitas Next 16 + D1/R2). Dibiarkan apa adanya,
   dipantau ulang tiap fase.
 
-## Belum dikerjakan (di luar Fase 0)
+## Catatan Fase 1 (F1 Landing page)
 
-- Semua UI (F1–F6) — menyusul Fase 1–4.
+- Foto model di Hero (`public/hero/model-placeholder.svg`) dan semua mockup
+  galeri masih placeholder SVG — **ganti ke foto/JPG asli sebelum launch**,
+  lalu pertimbangkan lepas `images.dangerouslyAllowSVG` di `next.config.ts`
+  (saat ini diizinkan khusus untuk SVG placeholder buatan sendiri, bukan
+  upload pihak ketiga).
+- `wa_number` masih kosong ([OQ #4]) → tombol WA mengambang sengaja
+  disembunyikan (`FloatingWhatsApp` return null). Isi lewat tabel `setting`
+  untuk mengetes end-to-end.
+- `method_content`/`faq_content`: struktur (nama metode DTF/DTG/Polyflex)
+  sudah fix, tapi isi deskripsi & FAQ masih kosong ([OQ] #6) — tampil sebagai
+  "belum diisi admin". Diisi lewat F6 (Fase 4).
+- Galeri (`#galeri`) menampilkan mockup katalog (placeholder), bukan foto
+  hasil order asli — PRD tidak menjadikan ini [OQ], tapi belum ada foto hasil
+  order sungguhan di MVP ini.
+- Section "Drop Your Design" baru heading + anchor (`#drop-your-design`),
+  tool interaktifnya dibangun di Fase 2.
+- `src/app/api/catalog/mockup/[...key]/route.ts`: proxy publik R2 **dibatasi
+  prefix `mockups/`** supaya tidak bisa dipakai membocorkan file desain klien
+  / mockup inquiry nanti (itu harus tetap di belakang token, FR-3.5).
+- Halaman utama (`/`) di-set `force-dynamic` karena baca `setting`/katalog
+  live dari D1 (owner ubah tanpa deploy ulang) — jangan diubah ke static
+  tanpa pertimbangan ulang.
+- Lighthouse mobile ≥85 (FR-1.5) belum diukur formal — itu memang dijadwalkan
+  Fase 5 di rencana kerja awal, bukan terlewat.
+
+## Belum dikerjakan (di luar Fase 1)
+
+- F2–F6 — menyusul Fase 2–4.
 - `admin_user` seeding, auth, Turnstile, upload R2, generator kode inquiry —
   Fase 3–4.
 - Tabel `event` belum dipakai — instrumentasi di Fase 5.

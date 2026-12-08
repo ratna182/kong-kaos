@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#1A1A1A"/>
+  <rect x="0" y="0" width="900" height="1200" fill="none" stroke="#3A3A3A" stroke-width="2"/>
+  <!-- siluet kaos sederhana -->
+  <path d="M300 260 L380 220 L450 250 L520 220 L600 260 L640 340 L580 380 L560 320 L560 900 L340 900 L340 320 L320 380 L260 340 Z" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="3"/>
+  <text x="450" y="560" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#DFFF1A" text-anchor="middle" letter-spacing="4">CREATE</text>
+  <text x="450" y="1140" font-family="Arial, sans-serif" font-size="22" fill="#9A9A9A" text-anchor="middle">FOTO MODEL PLACEHOLDER — ganti dengan foto asli sebelum launch</text>
+</svg>
