@@ -101,3 +101,19 @@ Semua nilai ini **bisa diubah tanpa deploy ulang** lewat tabel `setting`
 - `admin_user` seeding, auth, Turnstile, upload R2, generator kode inquiry —
   Fase 3–4.
 - Tabel `event` belum dipakai — instrumentasi di Fase 5.
+
+## Catatan pass anti-slop F1
+
+- Aset asli dari `public/` sudah dipasang: `hero.png` → `public/hero/hero.webp`
+  (79 KB, alpha terjaga), `logo.tif` → `public/logo.webp` (di-inversi supaya
+  terbaca di navbar gelap), `galeri-kaos.webp` jadi gambar utama `#galeri`.
+  File sumber asli tetap disimpan; yang dipakai web adalah turunan WebP.
+- `dangerouslyAllowSVG` dilepas dari `next.config.ts`: tidak ada komponen yang
+  merender SVG lagi. Mockup SVG dari seed masih ada di DB tapi tidak ditampilkan.
+- `getActiveVariantsWithMockups` sekarang hanya mengembalikan mockup raster
+  (png/jpg/webp), jadi placeholder identik dari seed tidak muncul sebagai
+  "galeri hasil" sampai F6 mengisi foto per model × warna × sisi.
+- Hero: strip empat ikon SVG buatan tangan dihapus (dulu di `Hero.tsx`), CTA
+  navbar yang menduplikat CTA Hero dihapus, sub-headline diganti copy yang
+  menyebut tindakan nyata. Judul section tidak lagi tercentered di semua section.
+- [OQ] #3: foto hero dan lookbook sudah tersedia, foto per varian masih belum.

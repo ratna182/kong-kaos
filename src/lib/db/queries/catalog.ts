@@ -25,5 +25,7 @@ export async function getActiveVariantsWithMockups(
     .innerJoin(color, eq(productVariant.colorId, color.id))
     .where(and(eq(productVariant.active, true), eq(product.active, true), eq(color.active, true)));
 
-  return rows.filter((row) => row.mockupFrontR2Key !== null);
+  // Seed Fase 0 memakai SVG placeholder identik untuk semua varian. Jangan
+  // tampilkan sebagai "galeri hasil" — foto asli masuk lewat F6.
+  return rows.filter((row) => /\.(png|jpe?g|webp)$/i.test(row.mockupFrontR2Key ?? ""));
 }

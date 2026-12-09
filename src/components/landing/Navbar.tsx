@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import Button from "@/components/ui/Button";
 
 const NAV_LINKS = [
   { href: "#metode", label: "METODE" },
@@ -15,8 +15,15 @@ export default function Navbar() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-20 flex h-16 items-center justify-between px-5 md:h-[88px] md:px-12 lg:px-16">
-      <a href="#top" className="flex items-baseline gap-2">
-        <span className="font-display text-xl uppercase text-white md:text-2xl">KongKaos</span>
+      <a href="#top" className="flex items-center gap-3">
+        <Image
+          src="/logo.webp"
+          alt="KongKaos"
+          width={56}
+          height={56}
+          priority
+          className="h-10 w-10 md:h-14 md:w-14"
+        />
         <span className="hidden font-sticker text-[11px] uppercase tracking-[0.08em] text-gray-400 sm:inline">
           Sablon Bandung
         </span>
@@ -33,12 +40,6 @@ export default function Navbar() {
           </a>
         ))}
       </nav>
-
-      <div className="hidden md:block">
-        <Button as="a" href="#drop-your-design" variant="outline" className="!px-5 !py-2.5">
-          Diskusikan Desain
-        </Button>
-      </div>
 
       <button
         type="button"

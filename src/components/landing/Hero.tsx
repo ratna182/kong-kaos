@@ -4,16 +4,9 @@ import Sticker from "@/components/ui/Sticker";
 import ScribbleSVG from "@/components/ui/ScribbleSVG";
 import TornEdge from "@/components/ui/TornEdge";
 
-const FEATURES = [
-  { icon: IconShirt, label: "KUALITAS SABLON" },
-  { icon: IconPrinter, label: "DICETAK SESUAI PESANAN" },
-  { icon: IconBox, label: "SATUAN ATAU PARTAI" },
-  { icon: IconChat, label: "LANGSUNG KE WHATSAPP" },
-];
-
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-ink-black md:min-h-screen">
+    <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-ink-black md:min-h-[100dvh]">
       {/* Grain overlay (design.md §2.4) */}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.08]">
         <filter id="hero-grain">
@@ -62,7 +55,7 @@ export default function Hero() {
           </h1>
 
           <p className="anim-fade-in mt-6 max-w-[440px] font-body text-body-lg text-white/85" style={{ animationDelay: "850ms" }}>
-            Custom. Dicetak sesuai pesanan. Dibuat untukmu, bukan untuk massal.
+            Ide kamu, dipakai di badan kamu. Pilih warna, atur posisi, lalu kirim ke admin.
           </p>
 
           <div className="anim-fade-in mt-6 flex w-full flex-col gap-4 sm:w-auto sm:flex-row" style={{ animationDelay: "850ms" }}>
@@ -74,30 +67,18 @@ export default function Hero() {
             </Button>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-10 sm:grid-cols-4">
-            {FEATURES.map(({ icon: Icon, label }, i) => (
-              <div
-                key={label}
-                className="anim-fade-in flex flex-col items-start gap-2"
-                style={{ animationDelay: `${1100 + i * 80}ms` }}
-              >
-                <Icon />
-                <span className="font-body text-[11px] font-semibold uppercase text-white">{label}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Visual model: kolom 6-10 */}
         <div className="relative order-first h-[60vh] lg:order-none lg:col-span-4 lg:h-full">
           <Image
-            src="/hero/model-placeholder.svg"
-            alt="Model memakai kaos custom kongkaos"
+            src="/hero/hero.webp"
+            alt="Model memakai kaos sablon kongkaos"
             fill
             priority
             fetchPriority="high"
             sizes="(max-width: 1023px) 100vw, 33vw"
-            className="object-cover object-bottom"
+            className="object-contain object-bottom"
           />
         </div>
 
@@ -117,38 +98,5 @@ export default function Hero() {
 
       <TornEdge position="bottom" className="relative z-10" />
     </section>
-  );
-}
-
-function IconShirt() {
-  return (
-    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="1.5">
-      <path d="M9 3 L4 7 L7 11 L9 9.5 V25 H19 V9.5 L21 11 L24 7 L19 3 Q14 6 9 3 Z" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function IconPrinter() {
-  return (
-    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="1.5">
-      <rect x="6" y="10" width="16" height="10" strokeLinejoin="round" />
-      <path d="M8 10 V4 H20 V10" strokeLinejoin="round" />
-      <path d="M8 20 V24 H20 V20" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function IconBox() {
-  return (
-    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="1.5">
-      <path d="M4 9 L14 4 L24 9 L14 14 Z" strokeLinejoin="round" />
-      <path d="M4 9 V20 L14 25 V14" strokeLinejoin="round" />
-      <path d="M24 9 V20 L14 25" strokeLinejoin="round" />
-    </svg>
-  );
-}
-function IconChat() {
-  return (
-    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" strokeWidth="1.5">
-      <path d="M4 6 H24 V18 H12 L7 23 V18 H4 Z" strokeLinejoin="round" />
-    </svg>
   );
 }

@@ -17,8 +17,7 @@ export default function DropYourDesignTeaser() {
         DESIGN
       </h2>
       <p className="mx-auto mt-4 max-w-md font-body text-body text-gray-700">
-        Upload desainmu, pilih warna kaos, lihat hasilnya langsung. Fitur ini sedang
-        dibangun (Fase 2) — menyusul di update berikutnya.
+        Upload desainmu, pilih warna kaos, lihat hasilnya langsung. Fitur ini belum aktif.
       </p>
     </section>
   );

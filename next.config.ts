@@ -8,14 +8,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
-  // Mockup placeholder (seed-assets/, public/hero/) masih SVG buatan kita
-  // sendiri — bukan konten pihak ketiga/upload klien — jadi aman diizinkan.
-  // Lepas kalau foto asli (JPG/PNG) sudah menggantikan semua placeholder.
-  images: {
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "attachment",
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-  },
   turbopack: {
     rules: {
       "*.css": {
